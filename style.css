@@ -1,0 +1,362 @@
+:root {
+    --pink: #d81b60;
+    --pink-dark: #b9154f;
+    --soft-pink: #ffccd5;
+    --pale-pink: #ffe4e6;
+    --ink: #2d1f28;
+    --muted: #444;
+    --teal: #007f7a;
+    --shadow: rgba(0, 0, 0, 0.18);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    margin: 0;
+    padding: 18px;
+    overflow-x: hidden;
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: var(--ink);
+    background:
+        radial-gradient(circle at 15% 10%, rgba(255, 255, 255, 0.6), transparent 24%),
+        radial-gradient(circle at 85% 8%, rgba(255, 214, 122, 0.35), transparent 22%),
+        linear-gradient(135deg, var(--soft-pink), var(--pale-pink));
+}
+
+.page {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    perspective: 1000px;
+}
+
+.card {
+    width: min(100%, 620px);
+    padding: clamp(18px, 4vw, 30px);
+    text-align: center;
+    background: #ffffff;
+    border-radius: 20px;
+    box-shadow: 0 15px 35px var(--shadow);
+    overflow: hidden;
+    animation: softFloat 8s ease-in-out infinite;
+}
+
+h1 {
+    margin: 8px 0 18px;
+    font-size: clamp(2rem, 7vw, 3.25rem);
+    line-height: 1.08;
+    color: var(--pink);
+}
+
+.profile-img {
+    width: min(220px, 75vw);
+    aspect-ratio: 1;
+    display: block;
+    object-fit: cover;
+    margin: 0 auto 20px;
+    border: 5px solid #fff6f8;
+    border-radius: 50%;
+    box-shadow: 0 4px 10px var(--shadow);
+}
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin: 8px 0 18px;
+}
+
+button {
+    min-height: 46px;
+    padding: 12px 20px;
+    border: 0;
+    border-radius: 15px;
+    color: #ffffff;
+    background: var(--pink);
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 4px 8px var(--shadow);
+    transition: transform 160ms ease, background 160ms ease, box-shadow 160ms ease;
+}
+
+button:hover,
+button:focus-visible {
+    background: var(--pink-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 14px rgba(0, 0, 0, 0.22);
+}
+
+button:active {
+    transform: translateY(1px);
+}
+
+#reveal-btn {
+    margin-top: 16px;
+    background: var(--teal);
+}
+
+#message {
+    max-width: 540px;
+    margin: 18px auto 0;
+    color: #7a2445;
+    font-size: clamp(1.05rem, 3.4vw, 1.35rem);
+    font-weight: 700;
+    line-height: 1.55;
+}
+
+.hidden {
+    display: none !important;
+}
+
+#memory-lane {
+    margin-top: 20px;
+    text-align: left;
+}
+
+.memory-content {
+    display: grid;
+    gap: 12px;
+}
+
+.memory-content h3 {
+    margin: 14px 0 4px;
+    text-align: center;
+    color: var(--ink);
+    font-size: clamp(1.15rem, 4vw, 1.55rem);
+}
+
+.memory-content p {
+    width: 100%;
+    max-width: 540px;
+    margin: 0 auto 14px;
+    color: var(--muted);
+    line-height: 1.6;
+    text-align: center;
+    overflow-wrap: break-word;
+}
+
+.memory-content img {
+    width: 100%;
+    max-width: 100%;
+    max-height: 430px;
+    display: block;
+    object-fit: contain;
+    margin: 8px auto;
+    border-radius: 15px;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+    background: #fff7f9;
+}
+
+hr {
+    width: 100%;
+    border: 0;
+    border-top: 2px dashed rgba(216, 27, 96, 0.28);
+    margin: 12px 0 4px;
+}
+
+.bunny-stage {
+    position: relative;
+    min-height: 160px;
+    display: grid;
+    place-items: center;
+    overflow: visible;
+}
+
+.speech {
+    position: absolute;
+    top: 2px;
+    right: calc(50% - 118px);
+    padding: 7px 12px;
+    color: #7a2445;
+    background: #fff4f7;
+    border: 2px solid #ffd4df;
+    border-radius: 16px;
+    font-weight: 800;
+    box-shadow: 0 5px 12px rgba(0, 0, 0, 0.12);
+}
+
+.bunny {
+    position: relative;
+    width: 150px;
+    height: 128px;
+    transform-style: preserve-3d;
+    animation: bunnyFloat 4.5s ease-in-out infinite;
+}
+
+.bunny span {
+    position: absolute;
+    display: block;
+}
+
+.ear {
+    top: 0;
+    width: 30px;
+    height: 72px;
+    background: linear-gradient(145deg, #ffffff, #f3dce3);
+    border: 3px solid #eed0da;
+    border-radius: 50% 50% 45% 45%;
+    transform-origin: bottom center;
+}
+
+.ear-left {
+    left: 42px;
+    transform: rotate(-12deg);
+}
+
+.ear-right {
+    right: 42px;
+    transform: rotate(12deg);
+}
+
+.face {
+    left: 32px;
+    top: 45px;
+    width: 86px;
+    height: 78px;
+    border-radius: 46% 46% 50% 50%;
+    background: linear-gradient(145deg, #ffffff, #f4e4ea);
+    box-shadow: inset -12px -10px 0 rgba(210, 160, 176, 0.16), 0 12px 20px rgba(0, 0, 0, 0.15);
+}
+
+.body {
+    left: 42px;
+    top: 91px;
+    width: 66px;
+    height: 36px;
+    border-radius: 36px 36px 22px 22px;
+    background: linear-gradient(145deg, #ffffff, #f5e2e8);
+}
+
+.eye {
+    top: 72px;
+    width: 9px;
+    height: 13px;
+    border-radius: 50%;
+    background: #241919;
+}
+
+.eye-left {
+    left: 58px;
+}
+
+.eye-right {
+    right: 58px;
+}
+
+.nose {
+    left: 69px;
+    top: 86px;
+    width: 13px;
+    height: 10px;
+    border-radius: 50%;
+    background: #d81b60;
+}
+
+.cheek {
+    top: 89px;
+    width: 15px;
+    height: 9px;
+    border-radius: 50%;
+    background: #ffc0d0;
+}
+
+.cheek-left {
+    left: 45px;
+}
+
+.cheek-right {
+    right: 45px;
+}
+
+.paw {
+    top: 108px;
+    width: 24px;
+    height: 16px;
+    border-radius: 16px;
+    background: #f1d9e1;
+}
+
+.paw-left {
+    left: 43px;
+}
+
+.paw-right {
+    right: 43px;
+}
+
+.bunny.barking {
+    animation: tinyBark 260ms ease-in-out 3;
+}
+
+@keyframes softFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-3px);
+    }
+}
+
+@keyframes bunnyFloat {
+    0%, 100% {
+        transform: rotateX(6deg) rotateY(-6deg) translateY(0);
+    }
+    50% {
+        transform: rotateX(7deg) rotateY(6deg) translateY(-3px);
+    }
+}
+
+@keyframes tinyBark {
+    50% {
+        transform: scale(1.04) rotateZ(-2deg);
+    }
+}
+
+@media (max-width: 560px) {
+    body {
+        padding: 10px;
+    }
+
+    .card {
+        width: 100%;
+        padding: 16px 12px 22px;
+        border-radius: 18px;
+    }
+
+    .bunny-stage {
+        min-height: 150px;
+    }
+
+    .bunny {
+        scale: 0.78;
+        transform-origin: center center;
+    }
+
+    .speech {
+        top: 4px;
+        right: calc(50% - 96px);
+        font-size: 0.9rem;
+    }
+
+    .actions {
+        display: grid;
+        gap: 8px;
+    }
+
+    button {
+        width: 100%;
+    }
+
+    .memory-content img {
+        max-height: 62vh;
+    }
+}

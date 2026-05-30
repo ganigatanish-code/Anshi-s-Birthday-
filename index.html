@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Anshi!</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+</head>
+<body>
+    <main class="page">
+        <section class="card">
+            <div class="bunny-stage" aria-hidden="true">
+                <div class="speech">Hi!</div>
+                <div class="bunny" id="bunny">
+                    <span class="ear ear-left"></span>
+                    <span class="ear ear-right"></span>
+                    <span class="face"></span>
+                    <span class="cheek cheek-left"></span>
+                    <span class="cheek cheek-right"></span>
+                    <span class="eye eye-left"></span>
+                    <span class="eye eye-right"></span>
+                    <span class="nose"></span>
+                    <span class="body"></span>
+                    <span class="paw paw-left"></span>
+                    <span class="paw paw-right"></span>
+                </div>
+            </div>
+
+            <h1>Happy 15th Birthday, Anshi!</h1>
+            <img src="shero.jpg" alt="Shero" class="profile-img">
+
+            <div class="actions">
+                <button type="button" onclick="playBark()">Bark for Shero!</button>
+                <button type="button" onclick="toggleMemories()">Click for Memories!</button>
+            </div>
+
+            <audio id="bark-sound" preload="auto">
+                <source src="bark.wav" type="audio/wav">
+                <source src="bark.mp3" type="audio/mpeg">
+            </audio>
+
+            <div id="memory-lane" class="hidden">
+                <div class="memory-content">
+                    <h3>Ganesh Chaturthi Celebrations</h3>
+                    <img src="ganesh_photo.jpg" alt="Ganesh Photo">
+                    <p>Look at this beautiful memory from Ganesh Chaturthi 2026! It's one of my favorite days we spent together.</p>
+
+                    <img src="solo.jpeg" alt="Solo Anshi">
+                    <p>And here's a solo shot from one of our celebrations. You look amazing here! Always love seeing how happy you are during the festivities.</p>
+
+                    <hr>
+
+                    <h3>Raksha Bandhan 2025</h3>
+                    <img src="rb.jpeg" alt="Gift">
+                    <p>Remember last year’s Raksha Bandhan? We had so much fun! It was the first time you actually told me exactly what you wanted as a gift, and honestly, I was so relieved—the stress of searching for the perfect present was finally over! 😂 I hope you have something in mind for this year too, so I can avoid the headache again! 😂</p>
+
+                    <img src="rba.jpeg" alt="Aarti">
+                    <p>I was just thinking about last year’s aarti! Mama’s slow-motion video of it is honestly legendary—I still laugh out loud every time I see it. And let's not forget the 'blessing' you received when you touched my feet; that little tap on your back was purely for you! 😂</p>
+
+                    <hr>
+
+                    <h3>Laser Tag Fun!</h3>
+                    <img src="grid.jpeg" alt="Laser Tag">
+                    <p>And remember when we went to The Grid for games? We had such a blast shooting at each other! Being on the same team as you and Trishika was the best. We totally dominated the match against Atti, Mama, and Akka. Still one of my favorite wins!</p>
+
+                    <hr>
+
+                    <h3>Trip to Kukke Subramanya</h3>
+                    <img src="kukke.jpeg" alt="Kukke Trip">
+                    <p>And remember our trip to Kukke Subramanya? I loved the time we spent by that little river with all the stones. It was so cool how we spent time stacking them one on top of the other to build something. Such a simple but perfect memory.</p>
+                </div>
+            </div>
+
+            <button id="reveal-btn" type="button" onclick="reveal()">Click for Surprise!</button>
+            <p id="message" class="hidden">"Happy 15th, Anshi! You're officially at the age where you have to pretend to be an adult, but we both know you're just here for the cake. Love you!"</p>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
